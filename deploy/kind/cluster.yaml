@@ -1,0 +1,20 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+# Relaxed leader election: on a small Docker VM, load spikes made the apiserver slow enough for the
+# controller-manager/scheduler to lose their lease and crash-loop, which skews the benchmark.
+kubeadmConfigPatches:
+  - |
+    kind: ClusterConfiguration
+    controllerManager:
+      extraArgs:
+        leader-elect-lease-duration: "120s"
+        leader-elect-renew-deadline: "90s"
+    scheduler:
+      extraArgs:
+        leader-elect-lease-duration: "120s"
+        leader-elect-renew-deadline: "90s"
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
+  - role: worker

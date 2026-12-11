@@ -1,0 +1,22 @@
+[package]
+name = "receiver-k8scluster"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+serde.workspace = true
+serde_yaml.workspace = true
+tracing.workspace = true
+kube.workspace = true
+k8s-openapi.workspace = true
+futures.workspace = true
+opentelemetry-proto.workspace = true
+otelcol-core.workspace = true
+k8s-common.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

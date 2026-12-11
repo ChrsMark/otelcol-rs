@@ -1,0 +1,39 @@
+{
+  "label": "S0-idle",
+  "start": 1796819695.0,
+  "end": 1796820295.0,
+  "rows": {
+    "go-agent": {
+      "samples": 199,
+      "cpu_avg_mcores": 1.33,
+      "cpu_p95_mcores": 2.67,
+      "mem_ws_median_mib": 40.2,
+      "mem_ws_peak_mib": 116.6,
+      "mem_rss_median_mib": 34.7
+    },
+    "go-cluster": {
+      "samples": 66,
+      "cpu_avg_mcores": 1.7,
+      "cpu_p95_mcores": 2.72,
+      "mem_ws_median_mib": 47.2,
+      "mem_ws_peak_mib": 113.4,
+      "mem_rss_median_mib": 40.4
+    },
+    "rs-agent": {
+      "samples": 203,
+      "cpu_avg_mcores": 0.38,
+      "cpu_p95_mcores": 0.56,
+      "mem_ws_median_mib": 2.5,
+      "mem_ws_peak_mib": 12.4,
+      "mem_rss_median_mib": 1.7
+    },
+    "rs-cluster": {
+      "samples": 75,
+      "cpu_avg_mcores": 0.39,
+      "cpu_p95_mcores": 0.61,
+      "mem_ws_median_mib": 5.4,
+      "mem_ws_peak_mib": 10.1,
+      "mem_rss_median_mib": 4.1
+    }
+  }
+}

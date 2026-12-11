@@ -1,0 +1,2 @@
+kube-controller-manager-otelcol-rs-control-plane 0
+kube-scheduler-otelcol-rs-control-plane 0

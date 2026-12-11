@@ -1,0 +1,45 @@
+# Shared discard sink: receives OTLP/HTTP from both collectors and drops it (nop exporter),
+# so neither side pays for stdout/JSON output. Not measured (namespace bench-sink).
+apiVersion: v1
+kind: Namespace
+metadata: {name: bench-sink}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: sink-config, namespace: bench-sink}
+data:
+  config.yaml: |
+    receivers:
+      otlp: {protocols: {http: {endpoint: 0.0.0.0:4318}}}
+    exporters:
+      nop: {}
+    service:
+      pipelines:
+        metrics: {receivers: [otlp], exporters: [nop]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: sink, namespace: bench-sink}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: sink}}
+  template:
+    metadata: {labels: {app: sink}}
+    spec:
+      containers:
+        - name: otelcol
+          image: otel/opentelemetry-collector-contrib:0.166.0
+          args: ["--config=/etc/otelcol/config.yaml"]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+          volumeMounts: [{name: config, mountPath: /etc/otelcol}]
+      volumes:
+        - name: config
+          configMap: {name: sink-config}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: sink, namespace: bench-sink}
+spec:
+  selector: {app: sink}
+  ports: [{name: http, port: 4318}]
