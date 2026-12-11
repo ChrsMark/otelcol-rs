@@ -1,0 +1,20 @@
+[package]
+name = "exporter-otlp"
+version = "0.1.0"
+edition.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true }
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+tokio.workspace = true
+serde.workspace = true
+tracing.workspace = true
+prost.workspace = true
+opentelemetry-proto.workspace = true
+reqwest.workspace = true
+flate2.workspace = true
+otelcol-core.workspace = true
+serde_yaml.workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "otelcol-rs"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+otelcol-core.workspace = true
+exporter-otlp.workspace = true
+serde_yaml.workspace = true
+receiver-kubeletstats.workspace = true
+receiver-k8scluster.workspace = true
+processor-k8sattributes.workspace = true
+exporter-file.workspace = true
+
+[dev-dependencies]
+rustls = { version = "0.23", default-features = false, features = ["std"] }

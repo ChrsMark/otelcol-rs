@@ -1,0 +1,19 @@
+# Minimal Go collector with only the components under test (same module versions as the official
+# otelcol-k8s 0.166.0 distribution manifest). `file` is kept so tools/compare can read its output.
+dist:
+  name: otelcol-go-custom
+  description: Minimal collector for the otelcol-rs comparison
+  version: 0.166.0
+  output_path: /build/out
+receivers:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kubeletstatsreceiver v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/k8sclusterreceiver v0.166.0
+processors:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor v1.5.0
+  - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.166.0
+exporters:
+  - gomod: go.opentelemetry.io/collector/exporter/otlphttpexporter v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/fileexporter v0.166.0
+providers:
+  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.72.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.72.0

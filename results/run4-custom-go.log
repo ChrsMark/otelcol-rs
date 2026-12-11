@@ -1,0 +1,29 @@
+[13:13:08] S0-idle: warm-up 300s
+[13:18:08] S0-idle: measuring 1800s
+### S0-idle  (1800s window, per-pod samples)
+| workload | CPU avg (mcores) | CPU p95 (mcores) | WS median (MiB) | WS peak (MiB) | RSS median (MiB) | samples |
+|---|---|---|---|---|---|---|
+| go-agent | 1.14 | 1.91 | 23.1 | 73.3 | 19.4 | 543 |
+| go-cluster | 1.37 | 2.33 | 32.1 | 77.7 | 24.1 | 181 |
+| rs-agent | 0.39 | 0.55 | 2.5 | 13.1 | 1.7 | 543 |
+| rs-cluster | 0.42 | 0.61 | 5.6 | 14.0 | 4.2 | 181 |
+S1 pods:      149
+[13:48:15] S1-120pods: warm-up 300s
+[13:53:15] S1-120pods: measuring 1800s
+### S1-120pods  (1800s window, per-pod samples)
+| workload | CPU avg (mcores) | CPU p95 (mcores) | WS median (MiB) | WS peak (MiB) | RSS median (MiB) | samples |
+|---|---|---|---|---|---|---|
+| go-agent | 3.42 | 6.21 | 22.1 | 79.6 | 20.3 | 543 |
+| go-cluster | 3.46 | 5.4 | 31.5 | 79.1 | 27.3 | 181 |
+| rs-agent | 0.53 | 0.99 | 3.9 | 14.5 | 3.1 | 543 |
+| rs-cluster | 0.59 | 1.09 | 5.6 | 15.9 | 4.4 | 181 |
+[14:23:16] S2-churn-0-50: warm-up 300s
+[14:28:16] S2-churn-0-50: measuring 1800s
+### S2-churn-0-50  (1800s window, per-pod samples)
+| workload | CPU avg (mcores) | CPU p95 (mcores) | WS median (MiB) | WS peak (MiB) | RSS median (MiB) | samples |
+|---|---|---|---|---|---|---|
+| go-agent | 5.83 | 11.71 | 22.1 | 78.1 | 20.1 | 543 |
+| go-cluster | 7.24 | 14.98 | 28.5 | 80.2 | 25.2 | 181 |
+| rs-agent | 0.85 | 1.74 | 4.8 | 15.0 | 3.6 | 543 |
+| rs-cluster | 1.53 | 4.94 | 6.1 | 13.8 | 4.7 | 181 |
+done

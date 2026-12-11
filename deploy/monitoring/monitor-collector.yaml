@@ -1,0 +1,73 @@
+# External observer: upstream contrib collector measuring the two collectors under test.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: monitor-collector, namespace: monitoring}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: monitor-collector}
+rules:
+  - apiGroups: [""]
+    resources: [nodes/stats, nodes/proxy]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: monitor-collector}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: monitor-collector}
+subjects: [{kind: ServiceAccount, name: monitor-collector, namespace: monitoring}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: monitor-collector-config, namespace: monitoring}
+data:
+  config.yaml: |
+    receivers:
+      kubeletstats:
+        collection_interval: 10s
+        auth_type: serviceAccount
+        endpoint: https://${env:K8S_NODE_NAME}:10250
+        insecure_skip_verify: true
+        metric_groups: [container, pod]
+        metrics:
+          container.cpu.usage: {enabled: true}
+          k8s.pod.cpu.usage: {enabled: true}
+    processors:
+      # Keep only the namespaces that host the collectors under test.
+      filter/ns:
+        error_mode: ignore
+        metrics:
+          metric:
+            - 'resource.attributes["k8s.namespace.name"] != "otel-go" and resource.attributes["k8s.namespace.name"] != "otel-rs"'
+      batch: {}
+    exporters:
+      otlphttp/prometheus:
+        endpoint: http://prometheus.monitoring:9090/api/v1/otlp
+        tls: {insecure: true}
+    service:
+      pipelines:
+        metrics:
+          receivers: [kubeletstats]
+          processors: [filter/ns, batch]
+          exporters: [otlphttp/prometheus]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: monitor-collector, namespace: monitoring}
+spec:
+  selector: {matchLabels: {app: monitor-collector}}
+  template:
+    metadata: {labels: {app: monitor-collector}}
+    spec:
+      serviceAccountName: monitor-collector
+      containers:
+        - name: otelcol
+          image: otel/opentelemetry-collector-contrib:0.166.0
+          args: ["--config=/etc/otelcol/config.yaml"]
+          env:
+            - name: K8S_NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          volumeMounts: [{name: config, mountPath: /etc/otelcol}]
+      volumes:
+        - name: config
+          configMap: {name: monitor-collector-config}

@@ -1,0 +1,34 @@
+# Smoke test: synthetic receiver -> otelcol-rs -> Prometheus OTLP. Image: otelcol-rs:dev
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: otelcol-rs-smoke, namespace: otel-rs}
+data:
+  config.yaml: |
+    receivers:
+      synthetic: {collection_interval: 10s, series: 10}
+    processors:
+      batch: {}
+    exporters:
+      otlphttp:
+        endpoint: http://prometheus.monitoring:9090/api/v1/otlp
+    service:
+      pipelines:
+        metrics: {receivers: [synthetic], processors: [batch], exporters: [otlphttp]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: otelcol-rs-smoke, namespace: otel-rs}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: otelcol-rs-smoke}}
+  template:
+    metadata: {labels: {app: otelcol-rs-smoke}}
+    spec:
+      containers:
+        - name: otelcol-rs
+          image: otelcol-rs:dev
+          imagePullPolicy: Never
+          volumeMounts: [{name: config, mountPath: /etc/otelcol}]
+      volumes:
+        - name: config
+          configMap: {name: otelcol-rs-smoke}

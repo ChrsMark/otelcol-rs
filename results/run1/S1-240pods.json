@@ -1,0 +1,39 @@
+{
+  "label": "S1-240pods",
+  "start": 1796820614.0,
+  "end": 1796821214.0,
+  "rows": {
+    "go-agent": {
+      "samples": 183,
+      "cpu_avg_mcores": 34.3,
+      "cpu_p95_mcores": 117.37,
+      "mem_ws_median_mib": 55.2,
+      "mem_ws_peak_mib": 99.7,
+      "mem_rss_median_mib": 52.3
+    },
+    "go-cluster": {
+      "samples": 61,
+      "cpu_avg_mcores": 40.21,
+      "cpu_p95_mcores": 125.79,
+      "mem_ws_median_mib": 72.0,
+      "mem_ws_peak_mib": 117.3,
+      "mem_rss_median_mib": 67.2
+    },
+    "rs-agent": {
+      "samples": 183,
+      "cpu_avg_mcores": 0.86,
+      "cpu_p95_mcores": 1.5,
+      "mem_ws_median_mib": 6.3,
+      "mem_ws_peak_mib": 14.7,
+      "mem_rss_median_mib": 5.1
+    },
+    "rs-cluster": {
+      "samples": 61,
+      "cpu_avg_mcores": 0.86,
+      "cpu_p95_mcores": 1.58,
+      "mem_ws_median_mib": 16.9,
+      "mem_ws_peak_mib": 22.4,
+      "mem_rss_median_mib": 15.4
+    }
+  }
+}
